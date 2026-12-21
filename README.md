@@ -53,7 +53,9 @@ Open a notebook in [Tutorial/](Tutorial/) with Jupyter or VS Code and select the
 
 The datasets are separate from this repository. Place the reference and spatial `.h5ad` files in `data/case/` for case studies or `data/performance/` for benchmarks. To use a different location, edit `--data_dir` in the notebook. Check the filenames against `--sc_name` and `--st_name` before running the remaining cells.
 
-The three case studies cover correction of clustering annotations ([Case 1](Tutorial/Tutorial_case1_correct_manual_annotations.ipynb)), fine-grained subtype annotation ([Case 2](Tutorial/Tutorial_case2_precise_cell_subtype_annotation.ipynb)) and unknown cell detection ([Case 3](Tutorial/Tutorial_case3_unknown_cell_type_detection.ipynb)).
+- [Case 1](Tutorial/Tutorial_case1_correct_manual_annotations.ipynb) — **Correcting clustering-based cell-type annotation.**
+- [Case 2](Tutorial/Tutorial_case2_precise_cell_subtype_annotation.ipynb) — **Precise cell subtype annotation in the tumor tissue.**
+- [Case 3](Tutorial/Tutorial_case3_unknown_cell_type_detection.ipynb) — **Detection of injury-associated cellular states absent from the reference.**
 
 | Benchmark dataset | Platform | Notebook |
 | --- | --- | --- |
