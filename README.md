@@ -4,7 +4,7 @@
 
 ## Overview
 
-AIO-CAST annotates cells in single-cell spatial transcriptomics (scST) data using a single annotated scRNA-seq or snRNA-seq reference. It distinguishes closely related subtypes and uses the **unknown** label for cells that may belong to a type or state absent from the reference.
+AIO-CAST is an scRNA-seq reference-based framework that applies an all-in-one decision strategy to jointly evaluate matching and exclusion evidence for each reference cell type. By requiring matching evidence to outweigh both exclusion evidence and matching evidence for competing classes, AIO-CAST refines decision boundaries among closely related subtypes while directly isolating unrepresented cell types as “unknown” without score thresholding.
 
 A shared autoencoder maps reference and spatial expression profiles into a common embedding space. For each spatial cell, the all-in-one classifier computes a matching score and an exclusion score for every reference cell type. If the highest score is a matching score, AIO-CAST assigns the corresponding cell type. If it is an exclusion score, AIO-CAST labels the cell as **unknown**. No user-defined threshold is required.
 
