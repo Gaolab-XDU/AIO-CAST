@@ -14,11 +14,11 @@ A shared autoencoder maps reference and spatial expression profiles into a commo
 
 We compared AIO-CAST with five other single-reference methods across five datasets generated with MERFISH, Xenium, CosMx SMI and Slide-tags. AIO-CAST achieved higher average class-balanced accuracy and maintained its performance advantage under simulated gene dropout and count downsampling.
 
-| Application | Main finding |
-| --- | --- |
-| Human breast cancer · Xenium | AIO-CAST distinguished tumor and immune cell subtypes, revealing differences in inferred signaling from CD4⁺ and CD8⁺ T cells to macrophages. |
-| Mouse hypothalamic preoptic area · MERFISH | AIO-CAST resolved ambiguous neuronal and vascular cell annotations and identified putative fibroblasts and macrophages missed by clustering. |
-| Mouse kidney injury · seqFISH | With a healthy reference, AIO-CAST flagged cells with injury-associated expression profiles as **unknown**. Among manually annotated uninjured proximal tubule and loop of Henle cells combined, AIO-CAST labeled 27.5% as **unknown**, compared with 37.8% for SPANN. |
+| Case | Application | Main finding |
+| --- | --- | --- |
+| [Case 1](Tutorial/Tutorial_case1_correct_manual_annotations.ipynb) | Mouse hypothalamic preoptic area · MERFISH | AIO-CAST corrected ambiguous clustering annotations and recovered cell types lacking canonical markers. |
+| [Case 2](Tutorial/Tutorial_case2_precise_cell_subtype_annotation.ipynb) | Human breast cancer · Xenium | AIO-CAST resolved tumor and immune cell subtypes to enable subtype-resolved spatial cell-cell communication. |
+| [Case 3](Tutorial/Tutorial_case3_unknown_cell_type_detection.ipynb) | Mouse kidney injury · seqFISH | AIO-CAST isolated injury-associated cell states in seqFISH kidney data while reducing the misclassification of neighboring healthy cells. |
 
 ## Getting started
 
@@ -53,7 +53,7 @@ Open a notebook in [Tutorial/](Tutorial/) with Jupyter or VS Code and select the
 
 The datasets are separate from this repository. Place the reference and spatial `.h5ad` files in `data/case/` for case studies or `data/performance/` for benchmarks. To use a different location, edit `--data_dir` in the notebook. Check the filenames against `--sc_name` and `--st_name` before running the remaining cells.
 
-The three case studies cover fine-grained subtype annotation ([Case 1](Tutorial/Tutorial_case1_precise_cell_subtype_annotation.ipynb)), reassessment of manual annotations ([Case 2](Tutorial/Tutorial_case2_correct_manual_annotations.ipynb)) and unknown cell detection ([Case 3](Tutorial/Tutorial_case3_unknown_cell_type_detection.ipynb)).
+The three case studies cover correction of clustering annotations ([Case 1](Tutorial/Tutorial_case1_correct_manual_annotations.ipynb)), fine-grained subtype annotation ([Case 2](Tutorial/Tutorial_case2_precise_cell_subtype_annotation.ipynb)) and unknown cell detection ([Case 3](Tutorial/Tutorial_case3_unknown_cell_type_detection.ipynb)).
 
 | Benchmark dataset | Platform | Notebook |
 | --- | --- | --- |
