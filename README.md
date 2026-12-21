@@ -1,2 +1,77 @@
 # AIO-CAST
-AIO-CAST is a reference-based framework that employs an all-in-one decision strategy to jointly evaluate matching and exclusion evidence for each reference cell type, enabling accurate and high-resolution cell-type annotation of single-cell spatial transcriptomics data.
+
+**Accurate and high-resolution cell-type annotation for single-cell spatial transcriptomics**
+
+## Overview
+
+AIO-CAST annotates cells in single-cell spatial transcriptomics (scST) data using a single annotated scRNA-seq or snRNA-seq reference. It distinguishes closely related subtypes and uses the **unknown** label for cells that may belong to a type or state absent from the reference.
+
+A shared autoencoder maps reference and spatial expression profiles into a common embedding space. For each spatial cell, the all-in-one classifier computes a matching score and an exclusion score for every reference cell type. If the highest score is a matching score, AIO-CAST assigns the corresponding cell type. If it is an exclusion score, AIO-CAST labels the cell as **unknown**. No user-defined threshold is required.
+
+![AIO-CAST workflow showing the shared autoencoder, matching and exclusion scores, and the decision rule for known and unknown cells](images/AIO-CAST.png)
+
+## Benchmarks and applications
+
+We compared AIO-CAST with five other single-reference methods across five datasets generated with MERFISH, Xenium, CosMx SMI and Slide-tags. AIO-CAST achieved higher average class-balanced accuracy and maintained its performance advantage under simulated gene dropout and count downsampling.
+
+| Application | Main finding |
+| --- | --- |
+| Human breast cancer · Xenium | AIO-CAST distinguished tumor and immune cell subtypes, revealing differences in inferred signaling from CD4⁺ and CD8⁺ T cells to macrophages. |
+| Mouse hypothalamic preoptic area · MERFISH | AIO-CAST resolved ambiguous neuronal and vascular cell annotations and identified putative fibroblasts and macrophages missed by clustering. |
+| Mouse kidney injury · seqFISH | With a healthy reference, AIO-CAST flagged cells with injury-associated expression profiles as **unknown**. Among manually annotated uninjured proximal tubule and loop of Henle cells combined, AIO-CAST labeled 27.5% as **unknown**, compared with 37.8% for SPANN. |
+
+## Getting started
+
+Clone the repository with Git and run the setup commands from the repository root.
+
+```bash
+git clone https://github.com/Gaolab-XDU/AIO-CAST.git
+cd AIO-CAST
+```
+
+### Environment setup
+
+Use [Conda](https://docs.conda.io/) to create the `aiocast` environment. Choose the commands for your operating system.
+
+**Linux**
+
+```bash
+conda env create --name aiocast --file environment/aiocast_linux.yml
+conda activate aiocast
+```
+
+**Windows (Anaconda Prompt)**
+
+```bat
+conda env create --name aiocast --file environment\aiocast_windows.yml
+conda activate aiocast
+```
+
+### Tutorials
+
+Open a notebook in [Tutorial/](Tutorial/) with Jupyter or VS Code and select the Python kernel for `aiocast`. Start the kernel in the repository root or the `Tutorial/` directory.
+
+The datasets are separate from this repository. Place the reference and spatial `.h5ad` files in `data/case/` for case studies or `data/performance/` for benchmarks. To use a different location, edit `--data_dir` in the notebook. Check the filenames against `--sc_name` and `--st_name` before running the remaining cells.
+
+The three case studies cover fine-grained subtype annotation ([Case 1](Tutorial/Tutorial_case1_precise_cell_subtype_annotation.ipynb)), reassessment of manual annotations ([Case 2](Tutorial/Tutorial_case2_correct_manual_annotations.ipynb)) and unknown cell detection ([Case 3](Tutorial/Tutorial_case3_unknown_cell_type_detection.ipynb)).
+
+| Benchmark dataset | Platform | Notebook |
+| --- | --- | --- |
+| Mouse primary motor cortex | MERFISH | [MOP](Tutorial/Tutorial_performance_MOP.ipynb) |
+| Mouse kidney | MERFISH | [Kidney](Tutorial/Tutorial_performance_Kidney.ipynb) |
+| Human breast cancer | Xenium | [BC](Tutorial/Tutorial_performance_BC.ipynb) |
+| Human non-small cell lung cancer | CosMx SMI | [NSCLC](Tutorial/Tutorial_performance_NSCLC.ipynb) |
+| Human prefrontal cortex | Slide-tags | [HPFC](Tutorial/Tutorial_performance_HPFC.ipynb) |
+
+## Repository contents
+
+| Directory | Contents |
+| --- | --- |
+| [AIO-CAST/](AIO-CAST/) | `AIO_CAST.py`, `down_sampling.py`, `loss.py`, `main.py`, `model.py`, `preprocess.py`, `train.py`, `utils.py` |
+| [environment/](environment/) | Conda environment files for Linux and Windows |
+| [Tutorial/](Tutorial/) | Three case studies and five benchmark notebooks |
+| [images/](images/) | AIO-CAST workflow diagram |
+
+---
+
+Cell icons in the workflow are from [Bioicons](https://bioicons.com/). The epithelial cell and dendritic cell icons are by Helicase 11 ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The lymphocyte and promyelocyte icons are by DBCLS ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
